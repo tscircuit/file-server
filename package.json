@@ -2,7 +2,7 @@
   "name": "@tscircuit/file-server",
   "main": "./dist/bundle.js",
   "type": "module",
-  "version": "0.0.34",
+  "version": "0.0.37",
   "bin": {
     "file-server": "./dist/cli.js"
   },
