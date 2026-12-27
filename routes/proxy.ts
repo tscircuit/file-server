@@ -23,9 +23,13 @@ export default withRouteSpec({
     )
   }
 
-  let body = undefined
-  if (["POST", "PUT", "PATCH"].includes(req.method)) {
-    body = await req.clone().text()
+  // Read the body as an ArrayBuffer for every method that can carry one.
+  // Decoding as text replaces invalid UTF-8 bytes (e.g. 0xff becomes U+FFFD),
+  // and skipping DELETE/OPTIONS bodies drops them entirely even though this
+  // route accepts those methods.
+  let body: ArrayBuffer | undefined = undefined
+  if (!["GET", "HEAD"].includes(req.method)) {
+    body = await req.arrayBuffer()
   }
 
   const headers = new Headers(req.headers)
